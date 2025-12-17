@@ -12,12 +12,12 @@ using System.Reflection.Metadata.Ecma335;
 namespace JwtAuthDemo.Controllers
 {
     [ApiController]
-    [Route("api/[Controllers]")]
-    public class AuthControllers : ControllerBase
+    [Route("api/[controller]")]
+    public class AuthController : ControllerBase
     {
         private readonly AppDbContext _db;
         private readonly TokenService _tokenService;
-            public AuthControllers(AppDbContext db, TokenService tokenService)
+            public AuthController(AppDbContext db, TokenService tokenService)
         {
             _db = db;
             _tokenService = tokenService;
@@ -58,7 +58,9 @@ namespace JwtAuthDemo.Controllers
         private string Hash(string input)
         {
             using var sha = SHA256.Create();
-            return Convert.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(input)));
+            byte[] bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(input));
+            return Convert.ToHexString(bytes);
+
         }
        
     }

@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Identity.Client;
+using System.Security.Claims;
 
 namespace JwtAuthDemo.Controllers
 {
@@ -16,12 +17,12 @@ namespace JwtAuthDemo.Controllers
             return Ok(new
             {
                 Username = User.Identity!.Name,
-                Role = User.FindFirst("role")?.Value
+                Role = User.FindFirst(ClaimTypes.Role)?.Value
             }
 
                 );
         }
-        [Authorize(Roles ="Admin")]
+        [Authorize(Roles="Admin")]
         [HttpGet("admin-data")]
         public IActionResult AdminData()
         {
